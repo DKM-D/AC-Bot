@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Blue Star AC Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <div class="app-shell flex min-h-screen">
+      <aside class="sidebar relative hidden w-[280px] shrink-0 flex-col overflow-hidden bg-slate-950 p-6 text-white lg:flex">
+        <div class="sidebar-glow pointer-events-none absolute -left-24 -top-20 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl"></div>
+        <div class="relative flex items-center gap-3">
+          <div class="grid h-11 w-11 place-items-center rounded-2xl bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-950/30">
+            <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true">
+              <path d="M12 2.75v3.5m0 11.5v3.5M4.6 6.1l2.5 2.5m9.8 9.8 2.5 2.5M2.75 12h3.5m11.5 0h3.5M4.6 17.9l2.5-2.5m9.8-9.8 2.5-2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold tracking-wide">BLUE STAR</p>
+            <p class="text-xs text-slate-400">AC assistant</p>
+          </div>
+        </div>
+
+        <div class="relative mt-14">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Your guide</p>
+          <h1 class="mt-3 text-2xl font-semibold leading-tight tracking-tight">Cool answers,<br>from your manual.</h1>
+          <p class="mt-3 text-sm leading-6 text-slate-400">Ask about settings and features for your Blue Star split AC.</p>
+        </div>
+
+        <div class="relative mt-9 rounded-2xl border border-white/10 bg-white/[0.045] p-4">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.65)]"></span>
+            <p class="text-xs font-medium text-slate-200">Manual-powered answers</p>
+          </div>
+          <p class="mt-2 text-xs leading-5 text-slate-400">Answers are grounded in the IA324VNU / IB324VNU product manual.</p>
+        </div>
+
+        <div class="relative mt-auto border-t border-white/10 pt-5">
+          <p class="text-xs leading-5 text-slate-500">Not sure what to ask? Try one of the suggestions to get started.</p>
+        </div>
+      </aside>
+
+      <main class="flex min-h-screen min-w-0 flex-1 flex-col">
+        <header class="flex h-[76px] shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/90 px-5 backdrop-blur md:px-10">
+          <div class="flex items-center gap-3">
+            <div class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-50 text-cyan-700 lg:hidden">
+              <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">AC care, made simple</p>
+              <p class="mt-0.5 text-xs text-slate-500">Blue Star 2-ton split AC · IA324VNU / IB324VNU</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 sm:flex">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Ready to help
+            </span>
+            <button id="clear-chat" type="button" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800" aria-label="Clear conversation">Clear chat</button>
+          </div>
+        </header>
+
+        <section id="chat-scroll" class="chat-scroll flex-1 overflow-y-auto px-4 py-8 md:px-10">
+          <div id="conversation" class="mx-auto flex w-full max-w-3xl flex-col gap-6">
+            <section id="welcome" class="welcome-card overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm md:p-9">
+              <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+                <div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-cyan-100 to-sky-50 text-cyan-700">
+                  <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7" aria-hidden="true">
+                    <path d="M4 7.5h16M6.5 4v3.5M17.5 4v3.5M5 11h14v8.5H5V11Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 14.5h3m2 0h3M8 17h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-700">Welcome</p>
+                  <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">How can I help with your AC?</h2>
+                  <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-500">Ask a question in your own words. You can also ask follow-ups — I’ll use this conversation and the product manual for context.</p>
+                </div>
+              </div>
+
+              <div class="mt-8">
+                <p class="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">Try asking</p>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <button type="button" class="suggestion-card" data-prompt="How do I turn on Self Clean?">
+                    <span class="suggestion-icon bg-cyan-50 text-cyan-700">
+                      <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true"><path d="M12 3v3m0 12v3M4.2 5.2l2.1 2.1m11.4 11.4 2.1 2.1M3 12h3m12 0h3M4.2 18.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                    </span>
+                    <span class="text-left"><span class="block text-sm font-medium text-slate-800">Self Clean mode</span><span class="mt-1 block text-xs text-slate-500">How to turn it on</span></span>
+                    <svg viewBox="0 0 20 20" fill="none" class="ml-auto h-4 w-4 text-slate-400" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="suggestion-card" data-prompt="What does Fix & Lock do?">
+                    <span class="suggestion-icon bg-violet-50 text-violet-700">
+                      <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true"><path d="M7 10V7.5a5 5 0 0 1 10 0V10m-11 0h12v10H6V10Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/></svg>
+                    </span>
+                    <span class="text-left"><span class="block text-sm font-medium text-slate-800">Fix &amp; Lock</span><span class="mt-1 block text-xs text-slate-500">Understand capacity settings</span></span>
+                    <svg viewBox="0 0 20 20" fill="none" class="ml-auto h-4 w-4 text-slate-400" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="suggestion-card" data-prompt="What temperature range can I set in Auto mode?">
+                    <span class="suggestion-icon bg-amber-50 text-amber-700">
+                      <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 8v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="19" r="1.5" fill="currentColor"/></svg>
+                    </span>
+                    <span class="text-left"><span class="block text-sm font-medium text-slate-800">Auto mode settings</span><span class="mt-1 block text-xs text-slate-500">Temperature range</span></span>
+                    <svg viewBox="0 0 20 20" fill="none" class="ml-auto h-4 w-4 text-slate-400" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="suggestion-card" data-prompt="How can I help the remote batteries last longer?">
+                    <span class="suggestion-icon bg-emerald-50 text-emerald-700">
+                      <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 7V5h6v2m-3 3v7m-3-3h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="text-left"><span class="block text-sm font-medium text-slate-800">Remote care</span><span class="mt-1 block text-xs text-slate-500">Battery life tips</span></span>
+                    <svg viewBox="0 0 20 20" fill="none" class="ml-auto h-4 w-4 text-slate-400" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <footer class="shrink-0 border-t border-slate-200/80 bg-white/90 px-4 pb-5 pt-4 backdrop-blur md:px-10 md:pb-7">
+          <div class="mx-auto max-w-3xl">
+            <p id="status" class="mb-2 min-h-4 text-center text-xs text-slate-500" aria-live="polite"></p>
+            <form id="chat-form" class="composer flex items-end gap-3 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-200/50 transition focus-within:border-cyan-300 focus-within:ring-4 focus-within:ring-cyan-100/70">
+              <label for="message" class="sr-only">Your question</label>
+              <textarea id="message" rows="1" maxlength="2000" placeholder="Ask a question about your AC..." class="max-h-36 min-h-11 flex-1 resize-none bg-transparent px-3 py-3 text-sm leading-5 text-slate-800 outline-none placeholder:text-slate-400" required></textarea>
+              <button id="send-button" type="submit" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-900 text-white shadow-sm transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Send message">
+                <svg id="send-icon" viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="m5 12 14-7-4.5 14-2.7-5.3L5 12Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m11.8 13.7 3.1-3.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </form>
+            <p class="mt-3 text-center text-[11px] leading-4 text-slate-400">Answers are based on the product manual. For safety-critical issues, contact an authorised service centre.</p>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>
